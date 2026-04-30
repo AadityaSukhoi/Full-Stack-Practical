@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Records</title>
+</head>
+<body>
+
+<h1>Student Management</h1>
+
+<!-- Add Student -->
+<form action="/students" method="POST">
+  <input name="name" placeholder="Name" required>
+  <input name="rollNumber" placeholder="Roll Number" required>
+  <input name="branch" placeholder="Branch">
+  <input name="marks" type="number" placeholder="Marks">
+  <button type="submit">Add</button>
+</form><br>
+
+<hr>
+
+<!-- Student List -->
+<ul>
+  <% students.forEach(s => { %>
+    <li>
+      <b><%= s.name %></b> - <%= s.rollNumber %> - <%= s.branch %> - <%= s.marks ?? "N/A" %>
+
+      <form action="/students/<%= s._id %>?_method=DELETE" method="POST" style="display:inline;">
+        <button type="submit">Delete</button>
+      </form><br><br>
+    </li>
+  <% }) %>
+</ul>
+
+</body>
+</html>
