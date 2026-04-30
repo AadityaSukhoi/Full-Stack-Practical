@@ -14,7 +14,7 @@
   <input name="branch" placeholder="Branch">
   <input name="marks" type="number" placeholder="Marks">
   <button type="submit">Add</button>
-</form><br>
+</form>
 
 <hr>
 
@@ -24,9 +24,17 @@
     <li>
       <b><%= s.name %></b> - <%= s.rollNumber %> - <%= s.branch %> - <%= s.marks ?? "N/A" %>
 
+      <!-- Update Button -->
+      <form action="/students/<%= s._id %>/edit" method="GET" style="display:inline;">
+        <button type="submit">Update</button>
+      </form>
+
+      <!-- Delete -->
       <form action="/students/<%= s._id %>?_method=DELETE" method="POST" style="display:inline;">
         <button type="submit">Delete</button>
-      </form><br><br>
+      </form>
+
+      <br><br>
     </li>
   <% }) %>
 </ul>

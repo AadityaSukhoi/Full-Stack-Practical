@@ -11,24 +11,20 @@ app.use(methodOverride("_method"));
 
 app.set("view engine", "ejs");
 
-// MongoDB connect
 mongoose.connect("mongodb://127.0.0.1:27017/studentDB")
   .then(() => console.log("MongoDB Connected"))
   .catch(err => console.log(err));
 
+const Student = require("./models/Student");
+
 const studentRoutes = require("./routes/students");
 app.use("/api/students", studentRoutes);
 
-// Model
-const Student = require("./models/Student");
-
-// Home page 
 app.get("/", async (req, res) => {
   const students = await Student.find();
   res.render("index", { students });
 });
 
-// Add student
 app.post("/students", async (req, res) => {
   try {
     await Student.create(req.body);
@@ -39,7 +35,21 @@ app.post("/students", async (req, res) => {
   }
 });
 
-// Delete student
+app.get("/students/:id/edit", async (req, res) => {
+  const student = await Student.findById(req.params.id);
+  res.render("edit", { student });
+});
+
+app.put("/students/:id", async (req, res) => {
+  try {
+    await Student.findByIdAndUpdate(req.params.id, req.body);
+    res.redirect("/");
+  } catch (err) {
+    console.log(err);
+    res.send("Error updating student");
+  }
+});
+
 app.delete("/students/:id", async (req, res) => {
   try {
     await Student.findByIdAndDelete(req.params.id);
